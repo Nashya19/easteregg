@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Easter Egg Studio 🐣</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Floating blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="title">Easter Egg Studio</div>
+      <div class="subtitle">Design & send your magical Easter gift 🌸</div>
+      <div class="steps">
+        <div class="step" id="step1"><span>1</span></div>
+        <div class="step-line" id="line1"></div>
+        <div class="step" id="step2"><span>2</span></div>
+        <div class="step-line" id="line2"></div>
+        <div class="step" id="step3"><span>3</span></div>
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card">
+
+      <!-- Egg Preview -->
+      <div class="egg-preview" id="eggPreview">
+        <div id="goldenBadge" class="golden-badge" style="display:none">✨ GOLDEN</div>
+        <svg id="previewSvg" width="180" height="234" viewBox="0 0 180 234"></svg>
+      </div>
+
+      <!-- Tab Nav -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="design" onclick="switchTab('design')">
+          <span>🎨</span>Design
+        </button>
+        <button class="tab-btn" data-tab="message" onclick="switchTab('message')">
+          <span>💌</span>Message
+        </button>
+        <button class="tab-btn" data-tab="share" onclick="switchTab('share')">
+          <span>🔗</span>Share
+        </button>
+        <button class="tab-btn" data-tab="reveal" onclick="switchTab('reveal')">
+          <span>🐣</span>Reveal
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+
+        <!-- DESIGN TAB -->
+        <div id="tab-design" class="tab-panel active">
+          <div class="section-title">Egg Color</div>
+          <div class="color-grid" id="colorGrid"></div>
+
+          <div class="section-title">Pattern</div>
+          <div class="pattern-grid" id="patternGrid"></div>
+
+          <div class="section-title">Stickers (up to 6)</div>
+          <div class="sticker-grid" id="stickerGrid"></div>
+
+          <div class="row-btns">
+            <button class="golden-btn" id="goldenBtn" onclick="toggleGolden()">✨ Golden OFF</button>
+            <button class="random-btn" onclick="randomize()">🎲 Randomize</button>
+          </div>
+
+          <div class="next-hint">Egg looking great! Add a heartfelt message next.</div>
+          <button class="next-btn" onclick="switchTab('message')">💌 Write Your Message →</button>
+        </div>
+
+        <!-- MESSAGE TAB -->
+        <div id="tab-message" class="tab-panel">
+          <div class="section-title">To</div>
+          <input class="inp" id="recipientInput" placeholder="Recipient's name…" oninput="updateState()"/>
+
+          <div class="section-title">Your Message</div>
+          <textarea class="inp" id="messageInput" placeholder="Write something warm and sweet… 🌸" maxlength="300" oninput="updateState()"></textarea>
+          <div class="char-count"><span id="charCount">0</span>/300</div>
+
+          <div class="section-title">From</div>
+          <input class="inp" id="senderInput" placeholder="Your name…" oninput="updateState()"/>
+
+          <div class="next-hint">Message done! Let's generate your link.</div>
+          <button class="next-btn" onclick="switchTab('share')">🔗 Share Your Egg →</button>
+          <button class="back-btn" onclick="switchTab('design')">← Back</button>
+        </div>
+
+        <!-- SHARE TAB -->
+        <div id="tab-share" class="tab-panel">
+          <div class="section-title">Generate Link</div>
+          <button class="next-btn" onclick="generateLink()">🔗 Generate Shareable Link</button>
+
+          <div id="shareResult" style="display:none">
+            <textarea class="inp share-url" id="shareUrlBox" readonly rows="3" onclick="this.select()"></textarea>
+            <button class="copy-btn" onclick="copyLink()">📋 Copy Link</button>
+            <div class="tip">💡 Send this link to your friend — they open it and crack the egg!</div>
+          </div>
+
+          <div class="next-hint">See what your recipient will experience!</div>
+          <button class="next-btn" onclick="switchTab('reveal')">🐣 Preview the Reveal →</button>
+          <button class="back-btn" onclick="switchTab('message')">← Back</button>
+        </div>
+
+        <!-- REVEAL TAB -->
+        <div id="tab-reveal" class="tab-panel">
+          <div class="reveal-hint" id="revealHint">Click the egg to reveal! 🥚</div>
+
+          <div id="revealEggWrap" class="egg-wobble" onclick="crackEgg()">
+            <svg id="revealSvg" width="160" height="208" viewBox="0 0 160 208"></svg>
+          </div>
+
+          <div id="revealContent" class="reveal-content" style="display:none">
+            <div id="revealTo" class="reveal-to"></div>
+            <div id="revealMsg" class="reveal-msg"></div>
+            <div id="revealFrom" class="reveal-from"></div>
+          </div>
+
+          <button class="back-btn" id="revealBackBtn" onclick="switchTab('share')">← Back</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti Container -->
+  <div id="confetti" class="confetti-wrap"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
